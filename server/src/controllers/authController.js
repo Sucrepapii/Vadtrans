@@ -753,9 +753,9 @@ exports.forgotPassword = async (req, res) => {
 
     await user.save();
 
-    // Create reset url
-    const frontendUrl = process.env.CLIENT_URL || "http://localhost:5173";
-    const resetUrl = `${frontendUrl}/reset-password/${resetToken}`;
+    // Create reset url (fallback to live production domain if CLIENT_URL is not set)
+    const frontendUrl = process.env.CLIENT_URL || "https://www.vadtrans.com";
+    const resetUrl = `${frontendUrl.replace(/\/+$/, "")}/reset-password/${resetToken}`;
 
     try {
       await sendPasswordResetEmail(user, resetUrl);
